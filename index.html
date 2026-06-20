@@ -19,7 +19,7 @@
 
         body {
             font-family: 'Sarabun', sans-serif;
-            background-color: #f0f4f8; /* Softer background */
+            background-color: #f0f4f8; 
             color: #334155;
             min-height: 100vh;
             display: flex;
@@ -29,7 +29,7 @@
         }
 
         .container {
-            max-width: 1100px; /* Slightly narrower for better focus */
+            max-width: 1100px; 
             width: 100%;
             margin: 20px auto;
         }
@@ -112,7 +112,7 @@
         .api-input {
             flex: 1;
             min-width: 280px;
-            min-height: 48px; /* Standardized height */
+            min-height: 48px; 
             padding: 0 16px;
             border: 2px solid #cbd5e1;
             border-radius: 12px;
@@ -138,7 +138,7 @@
 
         @media (min-width: 992px) {
             .translator-grid {
-                grid-template-columns: 1fr 1fr; /* Perfect 50/50 balance */
+                grid-template-columns: 1fr 1fr; 
             }
         }
 
@@ -183,16 +183,16 @@
         }
 
         .btn {
-            flex: 1 1 0; /* Forces absolute equal width */
+            flex: 1 1 0; 
             min-width: 100px;
-            min-height: 48px; /* Standardized height */
+            min-height: 48px; 
             padding: 0 12px;
             border: none;
-            border-radius: 12px; /* Smoother corners */
+            border-radius: 12px; 
             font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smoother animation */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -200,14 +200,12 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
 
-        /* Full width buttons */
         .btn-full {
             width: 100%;
-            flex: none; /* Override flex: 1 1 0 */
+            flex: none; 
             margin-top: 12px;
         }
 
-        /* Refined Colors for Smoothness */
         .btn-primary { background-color: #3b82f6; color: white; }
         .btn-primary:hover:not(:disabled) { 
             background-color: #2563eb; 
@@ -324,13 +322,13 @@
         /* Smooth Textarea Style */
         textarea {
             width: 100%;
-            height: 120px; /* Fixed height for uniformity */
+            height: 120px; 
             padding: 16px;
             border: 2px solid #e2e8f0;
             border-radius: 12px;
             font-size: 1.05rem;
             font-family: inherit;
-            resize: none; /* Disabled resize to keep balance */
+            resize: none; 
             transition: all 0.3s ease;
             background: #f8fafc;
             line-height: 1.6;
@@ -351,7 +349,6 @@
             border-color: #cbd5e1;
         }
 
-        /* Animations */
         .recording {
             animation: pulse 1.8s infinite cubic-bezier(0.4, 0, 0.2, 1);
             background-color: #ef4444 !important;
@@ -385,7 +382,7 @@
     <div class="container">
         <header>
             <h1>🎤 <span class="brand">Gemini Voice Translator</span></h1>
-            <p class="subtitle">ฝึกพูด ฝึกภาษา แปลไทย-อังกฤษ แบบเรียลไทม์</p>
+            <p class="subtitle">ฝึกพูด ฝึกภาษา แปลไทย-อังกฤษ แบบเรียลไทม์ (พร้อมระบบเกลาไวยากรณ์อัตโนมัติ)</p>
         </header>
         
         <!-- API Setup -->
@@ -424,7 +421,6 @@
             <div class="section">
                 <h2>🇹🇭 ➡️ 🇺🇸 แปลไทย เป็น อังกฤษ</h2>
                 
-                <!-- Buttons force equal width -->
                 <div class="voice-controls">
                     <button class="btn btn-primary" id="startThaiBtn" disabled>
                         🎤 เริ่มพูด
@@ -443,10 +439,10 @@
                 <textarea id="thaiText" placeholder="พูดใส่ไมค์ หรือพิมพ์ข้อความภาษาไทยตรงนี้..."></textarea>
                 
                 <button class="btn btn-primary btn-full" id="translateThaiToEnglishBtn" disabled>
-                    🔄 แปลเป็นภาษาอังกฤษ
+                    🔄 แปลและปรับไวยากรณ์อังกฤษ
                 </button>
                 
-                <h3>💡 ผลการแปล (English):</h3>
+                <h3>💡 ผลการแปลที่ถูกต้องตามไวยากรณ์ (English):</h3>
                 <textarea id="englishText" placeholder="ผลลัพธ์จะปรากฏที่นี่..." readonly></textarea>
                 
                 <button class="btn btn-info btn-full" id="listenEnglishBtn" disabled>
@@ -458,7 +454,6 @@
             <div class="section" style="background-color: #fafbfc;">
                 <h2>🇺🇸 ➡️ 🇹🇭 แปลอังกฤษ เป็น ไทย</h2>
                 
-                <!-- Buttons force equal width -->
                 <div class="voice-controls">
                     <button class="btn btn-info" id="startEnglishBtn" disabled>
                         🎙️ Speak
@@ -468,14 +463,13 @@
                     </button>
                 </div>
                 
-                <!-- Spacer to align with left section height if needed -->
                 <div class="status" style="visibility: hidden;">Spacer</div>
                 
-                <h3>✍️ Your English Sentence:</h3>
+                <h3>✍️ Your English Sentence (ระบบจะช่วยแก้เสียงเพี้ยน/คำผิดให้):</h3>
                 <textarea id="englishListenText" placeholder="Speak now or type English text here..."></textarea>
                 
                 <button class="btn btn-primary btn-full" id="translateEnglishToThaiBtn" disabled>
-                    🔄 แปลเป็นภาษาไทย
+                    🔄 ตรวจไวยากรณ์และแปลเป็นไทย
                 </button>
                 
                 <h3>💡 ผลการแปล (ภาษาไทย):</h3>
@@ -489,7 +483,6 @@
         </div>
     </div>
 
-    <!-- JavaScript เหมือนเดิมครับ ไม่ได้แตะระบบการทำงาน -->
     <script>
         class BiDirectionalVoiceTranslator {
             constructor() {
@@ -641,7 +634,7 @@
                 this.recognitionThai.onend = () => {
                     this.stopRecordingThai();
                     if (this.thaiText.value.trim()) {
-                        this.updateStatus('บันทึกเสียงไทยเสร็จสิ้น กำลังแปลภาษา...', 'processing');
+                        this.updateStatus('บันทึกเสียงไทยเสร็จสิ้น กำลังแปลและขัดเกลาไวยากรณ์...', 'processing');
                         this.translateThaiToEnglish();
                     } else {
                         this.updateStatus('กดปุ่ม "เริ่มพูด" เพื่อเริ่มต้นอีกครั้ง', 'info');
@@ -687,7 +680,7 @@
                 this.recognitionEnglish.onend = () => {
                     this.stopRecordingEnglish();
                     if (this.englishListenText.value.trim()) {
-                        this.updateStatus('บันทึกเสียงอังกฤษเสร็จสิ้น กำลังแปลภาษา...', 'processing');
+                        this.updateStatus('บันทึกเสียงอังกฤษเสร็จสิ้น กำลังตรวจไวยากรณ์และแปล...', 'processing');
                         this.translateEnglishToThai();
                     } else {
                         this.updateStatus('กดปุ่ม "Speak" เพื่อเริ่มต้นอีกครั้ง', 'info');
@@ -824,6 +817,7 @@
                 if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
             }
 
+            // [อัปเดตระบบ Prompt ใหม่เพื่อกรองแกรมม่าให้ถูกหลักไวยากรณ์โดยอัตโนมัติ]
             async translateText(sourceText, sourceLang, targetLang) {
                 if (!this.geminiApiKey) {
                     this.updateStatus('กรุณาใส่ Gemini API Key ก่อนใช้งาน', 'error');
@@ -836,11 +830,24 @@
 
                 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${this.geminiApiKey}`;
                 
-                const prompt = `Translate the following ${sourceLang} text to ${targetLang}. Respond only with the ${targetLang} translation, without any additional comments, prefixes, or explanations, and avoid markdown if possible.
-                
-                ${sourceLang}: "${sourceText}"
-                
-                ${targetLang}:`;
+                let prompt = "";
+                if (sourceLang === "Thai") {
+                    // แปลไทย -> อังกฤษ + แก้ไขแกรมม่าและสำนวนให้ดูเป็นธรรมชาติ
+                    prompt = `You are an expert English translator and language coach. Translate the following Thai text into perfect, grammatically correct English. 
+                    If the natural translation requires a change in idiom or sentence structure to sound professional and like a native speaker, do so.
+                    Respond ONLY with the final cleaned English translation text. Do not include markdown, quotation marks, explanations, or prefixes.
+                    
+                    Thai Text: "${sourceText}"
+                    English Output:`;
+                } else {
+                    // แปลอังกฤษ -> ไทย + แก้คำผิดจากระบบแยกเสียง (Voice-to-text text correction)
+                    prompt = `You are an expert linguist. The following English text was generated from a voice-to-text microphone and might contain small spelling mistakes, typos, or wrong words caused by pronunciation issues.
+                    First, fix and correct the English text to be grammatically correct. Then, translate that corrected meaning into smooth, natural, and accurate Thai language.
+                    Respond ONLY with the final Thai translation text. Do not include markdown, explanations, or any English text in your answer.
+                    
+                    English Input: "${sourceText}"
+                    Thai Output:`;
+                }
 
                 try {
                     const response = await fetch(API_URL, {
@@ -849,8 +856,8 @@
                         body: JSON.stringify({
                             contents: [{ parts: [{ text: prompt }] }],
                             generationConfig: { 
-                                temperature: 0.2,
-                                maxOutputTokens: 200
+                                temperature: 0.3,
+                                maxOutputTokens: 250
                             }
                         })
                     });
@@ -867,8 +874,9 @@
                     
                     if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0]) {
                         let translated = data.candidates[0].content.parts[0].text.trim();
-                        if (translated.toLowerCase().startsWith(`${targetLang.toLowerCase()}:`)) {
-                            translated = translated.substring(`${targetLang.toLowerCase()}:`.length).trim();
+                        // ลบอักขระหรือเครื่องหมายคำพูดส่วนเกินที่โมเดลอาจจะเผลอใส่มา
+                        if (translated.startsWith('"') && translated.endsWith('"')) {
+                            translated = translated.substring(1, translated.length - 1);
                         }
                         return translated;
                     } else {
@@ -893,16 +901,16 @@
             }
 
             async translateThaiToEnglish() {
-                this.updateStatus('กำลังแปลภาษาไทยเป็นอังกฤษ...', 'processing');
+                this.updateStatus('กำลังแปลและปรับปรุงไวยากรณ์ภาษาอังกฤษ...', 'processing');
                 this.translateThaiToEnglishBtn.disabled = true;
-                this.englishText.value = 'Translating...';
+                this.englishText.value = 'Translating and auto-correcting grammar...';
                 this.listenEnglishBtn.disabled = true;
 
                 const result = await this.translateText(this.thaiText.value, 'Thai', 'English');
                 this.englishText.value = result;
 
                 if (result && !result.startsWith('Error:')) {
-                    this.updateStatus('แปลภาษาไทยเป็นอังกฤษเสร็จสิ้น', 'success');
+                    this.updateStatus('แปลและปรับแก้ไวยากรณ์เสร็จสิ้นอย่างสมบูรณ์', 'success');
                     this.speakEnglishText();
                 } else if (result.startsWith('Error:')) {
                     this.englishText.value = result;
@@ -914,16 +922,16 @@
             }
 
             async translateEnglishToThai() {
-                this.updateStatus('กำลังแปลภาษาอังกฤษเป็นไทย...', 'processing');
+                this.updateStatus('กำลังตรวจสอบความถูกต้องและแปลเป็นภาษาไทย...', 'processing');
                 this.translateEnglishToThaiBtn.disabled = true;
-                this.thaiTranslatedText.value = 'Translating...';
+                this.thaiTranslatedText.value = 'Processing...';
                 this.listenThaiBtn.disabled = true;
 
                 const result = await this.translateText(this.englishListenText.value, 'English', 'Thai');
                 this.thaiTranslatedText.value = result;
 
                 if (result && !result.startsWith('Error:')) {
-                    this.updateStatus('แปลภาษาอังกฤษเป็นไทยเสร็จสิ้น', 'success');
+                    this.updateStatus('วิเคราะห์และแปลภาษาอังกฤษเป็นไทยเสร็จสิ้น', 'success');
                     this.speakThaiText();
                 } else if (result.startsWith('Error:')) {
                     this.thaiTranslatedText.value = result;
