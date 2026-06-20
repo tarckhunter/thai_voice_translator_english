@@ -1,0 +1,2 @@
+# thai_voice_translator_english
+thai_voice_translator_english
