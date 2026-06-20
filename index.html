@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบแปลภาษา (ไทย ↔ อังกฤษ) ด้วยเสียง (Gemini AI)</title>
+    <link rel="icon" href="https://makubtrader.com/ccdc/Favicon.png" type="image/png" sizes="16x16">
+    <link rel="icon" href="https://makubtrader.com/ccdc/Favicon.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="https://makubtrader.com/ccdc/Favicon.png">
+    <link rel="shortcut icon" href="https://makubtrader.com/ccdc/Favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Modern, Balanced & Smooth Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f0f4f8; /* Softer background */
+            color: #334155;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px; /* Slightly narrower for better focus */
+            width: 100%;
+            margin: 20px auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        h1 span.brand {
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 1.05rem;
+        }
+
+        /* API Key Section */
+        .api-setup {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .api-setup h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1e293b;
+        }
+
+        .warning {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 16px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #92400e;
+            line-height: 1.6;
+        }
+
+        .warning a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .warning a:hover {
+            text-decoration: underline;
+        }
+
+        .api-input-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .api-input {
+            flex: 1;
+            min-width: 280px;
+            min-height: 48px; /* Standardized height */
+            padding: 0 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: monospace;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .api-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+
+        /* Dashboard Grid Layout */
+        .translator-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 992px) {
+            .translator-grid {
+                grid-template-columns: 1fr 1fr; /* Perfect 50/50 balance */
+            }
+        }
+
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section h2 {
+            font-size: 1.3rem;
+            color: #0f172a;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .section h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #475569;
+            margin: 20px 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Perfectly Balanced Buttons */
+        .voice-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1 1 0; /* Forces absolute equal width */
+            min-width: 100px;
+            min-height: 48px; /* Standardized height */
+            padding: 0 12px;
+            border: none;
+            border-radius: 12px; /* Smoother corners */
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smoother animation */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Full width buttons */
+        .btn-full {
+            width: 100%;
+            flex: none; /* Override flex: 1 1 0 */
+            margin-top: 12px;
+        }
+
+        /* Refined Colors for Smoothness */
+        .btn-primary { background-color: #3b82f6; color: white; }
+        .btn-primary:hover:not(:disabled) { 
+            background-color: #2563eb; 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(59, 130, 246, 0.25);
+        }
+        
+        .btn-danger { background-color: #fef2f2; color: #ef4444; border: 1px solid #fee2e2; box-shadow: none; }
+        .btn-danger:hover:not(:disabled) { 
+            background-color: #fee2e2; 
+            transform: translateY(-2px);
+            border-color: #fca5a5;
+        }
+
+        .btn-success { background-color: #f8fafc; color: #475569; border: 1px solid #e2e8f0; box-shadow: none; }
+        .btn-success:hover:not(:disabled) { 
+            background-color: #f1f5f9; 
+            transform: translateY(-2px);
+            border-color: #cbd5e1;
+            color: #0f172a;
+        }
+
+        .btn-info { background-color: #f0f9ff; color: #0284c7; border: 1px solid #e0f2fe; box-shadow: none; }
+        .btn-info:hover:not(:disabled) { 
+            background-color: #e0f2fe; 
+            transform: translateY(-2px);
+            border-color: #bae6fd;
+        }
+
+        .btn-speaker { background-color: #f0fdf4; color: #16a34a; border: 1px solid #dcfce7; box-shadow: none; }
+        .btn-speaker:hover:not(:disabled) {
+            background-color: #dcfce7;
+            transform: translateY(-2px);
+            border-color: #bbf7d0;
+        }
+
+        .api-btn {
+            min-height: 48px;
+            padding: 0 24px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            background-color: #1e293b;
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .api-btn:hover { 
+            background-color: #0f172a; 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(15, 23, 42, 0.2);
+        }
+        .api-btn.remove { background-color: #ef4444; }
+        .api-btn.remove:hover { background-color: #dc2626; box-shadow: 0 6px 12px rgba(239, 68, 68, 0.2); }
+
+        .btn:disabled, .api-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* Status Bar */
+        .status {
+            min-height: 44px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 8px;
+            border: 1px solid transparent;
+            background-color: #f8fafc;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .status.listening { background: #eff6ff; color: #2563eb; border-color: #dbeafe; }
+        .status.processing { background: #fffbeb; color: #d97706; border-color: #fef3c7; }
+        .status.error { background: #fef2f2; color: #dc2626; border-color: #fee2e2; }
+        .status.success { background: #f0fdf4; color: #16a34a; border-color: #dcfce7; }
+        .status.info { background: #f0f9ff; color: #0284c7; border-color: #e0f2fe; }
+
+        .api-status {
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+            min-height: 54px;
+            padding: 0 20px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        .api-status:hover { 
+            background: #dcfce7; 
+            transform: translateY(-1px);
+        }
+
+        /* Smooth Textarea Style */
+        textarea {
+            width: 100%;
+            height: 120px; /* Fixed height for uniformity */
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-family: inherit;
+            resize: none; /* Disabled resize to keep balance */
+            transition: all 0.3s ease;
+            background: #f8fafc;
+            line-height: 1.6;
+            color: #1e293b;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+
+        textarea[readonly] {
+            background-color: #f1f5f9;
+            color: #334155;
+            cursor: default;
+            border-color: #cbd5e1;
+        }
+
+        /* Animations */
+        .recording {
+            animation: pulse 1.8s infinite cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: #ef4444 !important;
+            color: white !important;
+            border-color: transparent !important;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .wave-animation {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: currentColor;
+            border-radius: 50%;
+            margin-left: 8px;
+            animation: wave 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes wave {
+            0% { transform: scale(0.6); opacity: 0.5; }
+            100% { transform: scale(1.4); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤 <span class="brand">Gemini Voice Translator</span></h1>
+            <p class="subtitle">ฝึกพูด ฝึกภาษา แปลไทย-อังกฤษ แบบเรียลไทม์</p>
+        </header>
+        
+        <!-- API Setup -->
+        <div class="api-setup" id="apiSetupSection">
+            <h2>🔑 ตั้งค่า Gemini API Key</h2>
+            <div class="warning">
+                🔒 <strong>ความปลอดภัย:</strong> API Key จะถูกเก็บในเบราว์เซอร์ของคุณเท่านั้น<br>
+                💡 หากยังไม่มี สามารถสมัครรับคีย์ใช้งานฟรีได้ที่: 
+                <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a>
+            </div>
+            
+            <div class="api-input-group">
+                <input 
+                    type="password" 
+                    id="apiKeyInput" 
+                    class="api-input" 
+                    placeholder="วาง Gemini API Key ของคุณที่นี่ (เช่น AIzaSyC...)" 
+                    autocomplete="off"
+                >
+                <button class="api-btn" id="saveApiKeyBtn">💾 บันทึกคีย์</button>
+            </div>
+            
+            <button class="api-btn remove btn-full" id="removeApiKeyBtn" style="display: none;">
+                🗑️ ลบ API Key ออกจากระบบนี้
+            </button>
+        </div>
+
+        <div id="apiKeyStatusDisplay" class="api-status" style="display: none;">
+            ✨ Gemini API Key เปิดใช้งานอยู่ • คลิกตรงนี้เพื่อแก้ไขหรืออัปเดต
+        </div>
+
+        <!-- Main Workspace (Grid Layout) -->
+        <div class="translator-grid">
+            
+            <!-- LEFT SECTION: THAI TO ENGLISH -->
+            <div class="section">
+                <h2>🇹🇭 ➡️ 🇺🇸 แปลไทย เป็น อังกฤษ</h2>
+                
+                <!-- Buttons force equal width -->
+                <div class="voice-controls">
+                    <button class="btn btn-primary" id="startThaiBtn" disabled>
+                        🎤 เริ่มพูด
+                    </button>
+                    <button class="btn btn-danger" id="stopThaiBtn" disabled>
+                        ⏹️ หยุด
+                    </button>
+                    <button class="btn btn-success" id="clearAllBtn">
+                        🗑️ ล้างข้อมูล
+                    </button>
+                </div>
+                
+                <div class="status" id="status">กรุณาใส่ Gemini API Key ก่อนใช้งาน</div>
+                
+                <h3>✍️ ประโยคภาษาไทยของคุณ:</h3>
+                <textarea id="thaiText" placeholder="พูดใส่ไมค์ หรือพิมพ์ข้อความภาษาไทยตรงนี้..."></textarea>
+                
+                <button class="btn btn-primary btn-full" id="translateThaiToEnglishBtn" disabled>
+                    🔄 แปลเป็นภาษาอังกฤษ
+                </button>
+                
+                <h3>💡 ผลการแปล (English):</h3>
+                <textarea id="englishText" placeholder="ผลลัพธ์จะปรากฏที่นี่..." readonly></textarea>
+                
+                <button class="btn btn-info btn-full" id="listenEnglishBtn" disabled>
+                    🔊 ฟังสำเนียงเจ้าของภาษา
+                </button>
+            </div>
+
+            <!-- RIGHT SECTION: ENGLISH TO THAI -->
+            <div class="section" style="background-color: #fafbfc;">
+                <h2>🇺🇸 ➡️ 🇹🇭 แปลอังกฤษ เป็น ไทย</h2>
+                
+                <!-- Buttons force equal width -->
+                <div class="voice-controls">
+                    <button class="btn btn-info" id="startEnglishBtn" disabled>
+                        🎙️ Speak
+                    </button>
+                    <button class="btn btn-danger" id="stopEnglishBtn" disabled>
+                        ⏹️ Stop
+                    </button>
+                </div>
+                
+                <!-- Spacer to align with left section height if needed -->
+                <div class="status" style="visibility: hidden;">Spacer</div>
+                
+                <h3>✍️ Your English Sentence:</h3>
+                <textarea id="englishListenText" placeholder="Speak now or type English text here..."></textarea>
+                
+                <button class="btn btn-primary btn-full" id="translateEnglishToThaiBtn" disabled>
+                    🔄 แปลเป็นภาษาไทย
+                </button>
+                
+                <h3>💡 ผลการแปล (ภาษาไทย):</h3>
+                <textarea id="thaiTranslatedText" placeholder="ผลลัพธ์จะปรากฏที่นี่..." readonly></textarea>
+                
+                <button class="btn btn-speaker btn-full" id="listenThaiBtn" disabled>
+                    🔊 ฟังเสียงอ่านภาษาไทย
+                </button>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- JavaScript เหมือนเดิมครับ ไม่ได้แตะระบบการทำงาน -->
+    <script>
+        class BiDirectionalVoiceTranslator {
+            constructor() {
+                this.recognitionThai = null;
+                this.recognitionEnglish = null;
+                this.isRecordingThai = false;
+                this.isRecordingEnglish = false;
+                this.geminiApiKey = localStorage.getItem('geminiApiKey') || '';
+                this.speechSynthesisUtterance = null;
+                this.speechSynthesisUtteranceThai = null;
+
+                this.initializeElements();
+                this.setupSpeechRecognitions();
+                this.setupEventListeners();
+                this.checkApiKeyStatus();
+            }
+
+            initializeElements() {
+                this.apiSetupSection = document.getElementById('apiSetupSection');
+                this.apiKeyInput = document.getElementById('apiKeyInput');
+                this.saveApiKeyBtn = document.getElementById('saveApiKeyBtn');
+                this.removeApiKeyBtn = document.getElementById('removeApiKeyBtn');
+                this.apiKeyStatusDisplay = document.getElementById('apiKeyStatusDisplay');
+
+                this.startThaiBtn = document.getElementById('startThaiBtn');
+                this.stopThaiBtn = document.getElementById('stopThaiBtn');
+                this.clearAllBtn = document.getElementById('clearAllBtn');
+                this.statusDiv = document.getElementById('status');
+                this.thaiText = document.getElementById('thaiText');
+                this.translateThaiToEnglishBtn = document.getElementById('translateThaiToEnglishBtn');
+                this.englishText = document.getElementById('englishText');
+                this.listenEnglishBtn = document.getElementById('listenEnglishBtn');
+
+                this.startEnglishBtn = document.getElementById('startEnglishBtn');
+                this.stopEnglishBtn = document.getElementById('stopEnglishBtn');
+                this.englishListenText = document.getElementById('englishListenText');
+                this.translateEnglishToThaiBtn = document.getElementById('translateEnglishToThaiBtn');
+                this.thaiTranslatedText = document.getElementById('thaiTranslatedText');
+                this.listenThaiBtn = document.getElementById('listenThaiBtn');
+            }
+
+            checkApiKeyStatus() {
+                if (this.geminiApiKey) {
+                    this.apiSetupSection.style.display = 'none';
+                    this.apiKeyStatusDisplay.style.display = 'flex';
+                    this.updateStatus('พร้อมใช้งาน! เลือกโหมดโหมดที่ต้องการเพื่อเริ่มต้น', 'success');
+                    this.enableAllFeatures();
+                } else {
+                    this.apiSetupSection.style.display = 'block';
+                    this.apiKeyInput.value = '';
+                    this.apiKeyInput.disabled = false;
+                    this.saveApiKeyBtn.style.display = 'inline-block';
+                    this.removeApiKeyBtn.style.display = 'none';
+                    this.apiKeyStatusDisplay.style.display = 'none';
+                    this.updateStatus('กรุณาใส่ Gemini API Key ก่อนใช้งาน', 'error');
+                    this.disableAllFeatures();
+                }
+            }
+
+            enableAllFeatures() {
+                this.startThaiBtn.disabled = false;
+                this.startEnglishBtn.disabled = false;
+                this.updateTranslateButtonStates();
+                this.updateListenButtonStates();
+            }
+
+            disableAllFeatures() {
+                this.startThaiBtn.disabled = true;
+                this.stopThaiBtn.disabled = true;
+                this.translateThaiToEnglishBtn.disabled = true;
+                this.listenEnglishBtn.disabled = true;
+                this.startEnglishBtn.disabled = true;
+                this.stopEnglishBtn.disabled = true;
+                this.translateEnglishToThaiBtn.disabled = true;
+                this.listenThaiBtn.disabled = true;
+            }
+
+            saveApiKey() {
+                const inputKey = this.apiKeyInput.value.trim();
+                if (!inputKey) {
+                    alert('กรุณาใส่ Gemini API Key ก่อนบันทึก');
+                    return;
+                }
+                if (inputKey.length < 20 || !inputKey.startsWith('AIza')) {
+                    alert('API Key ดูเหมือนจะไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง (เช่น: AIzaSyC...)');
+                    return;
+                }
+
+                this.geminiApiKey = inputKey;
+                localStorage.setItem('geminiApiKey', this.geminiApiKey);
+                this.checkApiKeyStatus();
+                this.updateStatus('บันทึก API Key เรียบร้อย! พร้อมใช้งาน', 'success');
+            }
+
+            removeApiKey() {
+                if (confirm('คุณแน่ใจหรือไม่ว่าต้องการลบ API Key?')) {
+                    localStorage.removeItem('geminiApiKey');
+                    this.geminiApiKey = '';
+                    this.checkApiKeyStatus();
+                    this.clearAll();
+                    this.updateStatus('ลบ API Key เรียบร้อย กรุณาใส่ API Key ใหม่', 'info');
+                }
+            }
+
+            setupSpeechRecognitions() {
+                if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                    this.updateStatus('เบราว์เซอร์ของคุณไม่รองรับการรู้จำเสียง โปรดใช้ Chrome หรือ Edge', 'error');
+                    return;
+                }
+
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+                this.recognitionThai = new SpeechRecognition();
+                this.recognitionThai.continuous = true;
+                this.recognitionThai.interimResults = true;
+                this.recognitionThai.lang = 'th-TH';
+
+                this.recognitionThai.onstart = () => {
+                    this.isRecordingThai = true;
+                    this.updateStatus('กำลังฟังเสียงภาษาไทย... <span class="wave-animation"></span>', 'listening');
+                    this.startThaiBtn.disabled = true;
+                    this.stopThaiBtn.disabled = false;
+                    this.startThaiBtn.classList.add('recording');
+                    this.thaiText.value = '';
+                    this.englishText.value = '';
+                    this.updateListenButtonStates();
+                };
+                this.recognitionThai.onresult = (event) => {
+                    let finalTranscript = '';
+                    let interimTranscript = '';
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        const transcript = event.results[i][0].transcript;
+                        if (event.results[i].isFinal) {
+                            finalTranscript += transcript;
+                        } else {
+                            interimTranscript += transcript;
+                        }
+                    }
+                    this.thaiText.value = finalTranscript + interimTranscript;
+                    if (finalTranscript) {
+                        this.updateStatus('พบข้อความไทยแล้ว กำลังรอให้คุณพูดจบ...', 'success');
+                    }
+                    this.updateTranslateButtonStates();
+                };
+                this.recognitionThai.onerror = (event) => {
+                    this.handleRecognitionError(event, 'ไทย');
+                    this.stopRecordingThai();
+                };
+                this.recognitionThai.onend = () => {
+                    this.stopRecordingThai();
+                    if (this.thaiText.value.trim()) {
+                        this.updateStatus('บันทึกเสียงไทยเสร็จสิ้น กำลังแปลภาษา...', 'processing');
+                        this.translateThaiToEnglish();
+                    } else {
+                        this.updateStatus('กดปุ่ม "เริ่มพูด" เพื่อเริ่มต้นอีกครั้ง', 'info');
+                    }
+                };
+
+                this.recognitionEnglish = new SpeechRecognition();
+                this.recognitionEnglish.continuous = true;
+                this.recognitionEnglish.interimResults = true;
+                this.recognitionEnglish.lang = 'en-US';
+
+                this.recognitionEnglish.onstart = () => {
+                    this.isRecordingEnglish = true;
+                    this.updateStatus('Listening to English... <span class="wave-animation"></span>', 'listening');
+                    this.startEnglishBtn.disabled = true;
+                    this.stopEnglishBtn.disabled = false;
+                    this.startEnglishBtn.classList.add('recording');
+                    this.englishListenText.value = '';
+                    this.thaiTranslatedText.value = '';
+                    this.updateListenButtonStates();
+                };
+                this.recognitionEnglish.onresult = (event) => {
+                    let finalTranscript = '';
+                    let interimTranscript = '';
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        const transcript = event.results[i][0].transcript;
+                        if (event.results[i].isFinal) {
+                            finalTranscript += transcript;
+                        } else {
+                            interimTranscript += transcript;
+                        }
+                    }
+                    this.englishListenText.value = finalTranscript + interimTranscript;
+                    if (finalTranscript) {
+                        this.updateStatus('English speech detected, waiting for you to finish...', 'success');
+                    }
+                    this.updateTranslateButtonStates();
+                };
+                this.recognitionEnglish.onerror = (event) => {
+                    this.handleRecognitionError(event, 'อังกฤษ');
+                    this.stopRecordingEnglish();
+                };
+                this.recognitionEnglish.onend = () => {
+                    this.stopRecordingEnglish();
+                    if (this.englishListenText.value.trim()) {
+                        this.updateStatus('บันทึกเสียงอังกฤษเสร็จสิ้น กำลังแปลภาษา...', 'processing');
+                        this.translateEnglishToThai();
+                    } else {
+                        this.updateStatus('กดปุ่ม "Speak" เพื่อเริ่มต้นอีกครั้ง', 'info');
+                    }
+                };
+            }
+
+            handleRecognitionError(event, lang) {
+                let errorMessage = `เกิดข้อผิดพลาดในการรู้จำเสียง (${lang})`;
+                if (event.error === 'no-speech') {
+                    errorMessage = `ไม่พบเสียงพูด (${lang})`;
+                } else if (event.error === 'not-allowed') {
+                    errorMessage = `ไม่ได้รับอนุญาตให้ใช้ไมโครโฟน กรุณาเปิดสิทธิ์ในเบราว์เซอร์ (${lang})`;
+                } else if (event.error === 'aborted') {
+                    errorMessage = `การบันทึกเสียงถูกยกเลิก (${lang})`;
+                }
+                this.updateStatus(errorMessage, 'error');
+            }
+
+            setupEventListeners() {
+                this.saveApiKeyBtn.addEventListener('click', () => this.saveApiKey());
+                this.removeApiKeyBtn.addEventListener('click', () => this.removeApiKey());
+                this.apiKeyInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.saveApiKey();
+                });
+                this.apiKeyStatusDisplay.addEventListener('click', () => {
+                    this.apiSetupSection.style.display = 'block';
+                    this.apiKeyStatusDisplay.style.display = 'none';
+                    this.apiKeyInput.value = this.geminiApiKey;
+                    this.apiKeyInput.disabled = false;
+                    this.saveApiKeyBtn.style.display = 'inline-block';
+                    this.removeApiKeyBtn.style.display = 'flex';
+                    this.apiKeyInput.focus();
+                    this.updateStatus('คุณกำลังแก้ไข API Key', 'info');
+                    this.disableAllFeatures();
+                });
+                
+                this.startThaiBtn.addEventListener('click', () => this.startRecordingThai());
+                this.stopThaiBtn.addEventListener('click', () => this.stopRecordingThai());
+                this.clearAllBtn.addEventListener('click', () => this.clearAll());
+                this.translateThaiToEnglishBtn.addEventListener('click', () => this.translateThaiToEnglish());
+                this.listenEnglishBtn.addEventListener('click', () => this.speakEnglishText());
+                this.thaiText.addEventListener('input', () => this.updateTranslateButtonStates());
+                this.englishText.addEventListener('input', () => this.updateListenButtonStates());
+
+                this.startEnglishBtn.addEventListener('click', () => this.startRecordingEnglish());
+                this.stopEnglishBtn.addEventListener('click', () => this.stopRecordingEnglish());
+                this.englishListenText.addEventListener('input', () => this.updateTranslateButtonStates());
+                this.thaiTranslatedText.addEventListener('input', () => this.updateListenButtonStates());
+                this.translateEnglishToThaiBtn.addEventListener('click', () => this.translateEnglishToThai());
+                this.listenThaiBtn.addEventListener('click', () => this.speakThaiText());
+            }
+
+            updateStatus(message, type) {
+                this.statusDiv.innerHTML = message;
+                this.statusDiv.className = 'status';
+                if (type) {
+                    this.statusDiv.classList.add(type);
+                }
+            }
+
+            updateTranslateButtonStates() {
+                this.translateThaiToEnglishBtn.disabled = !this.thaiText.value.trim() || !this.geminiApiKey;
+                this.translateEnglishToThaiBtn.disabled = !this.englishListenText.value.trim() || !this.geminiApiKey;
+            }
+
+            updateListenButtonStates() {
+                this.listenEnglishBtn.disabled = !this.englishText.value.trim();
+                this.listenThaiBtn.disabled = !this.thaiTranslatedText.value.trim();
+            }
+
+            startRecordingThai() {
+                if (!this.geminiApiKey) {
+                    this.updateStatus('กรุณาใส่ Gemini API Key ก่อนใช้งาน', 'error');
+                    return;
+                }
+                if (this.recognitionEnglish && this.isRecordingEnglish) {
+                    this.stopRecordingEnglish();
+                }
+                if (this.recognitionThai && !this.isRecordingThai) {
+                    this.recognitionThai.start();
+                }
+            }
+
+            stopRecordingThai() {
+                if (this.recognitionThai && this.isRecordingThai) {
+                    this.recognitionThai.stop();
+                }
+                this.isRecordingThai = false;
+                this.startThaiBtn.disabled = !this.geminiApiKey;
+                this.stopThaiBtn.disabled = true;
+                this.startThaiBtn.classList.remove('recording');
+            }
+
+            startRecordingEnglish() {
+                if (!this.geminiApiKey) {
+                    this.updateStatus('กรุณาใส่ Gemini API Key ก่อนใช้งาน', 'error');
+                    return;
+                }
+                if (this.recognitionThai && this.isRecordingThai) {
+                    this.stopRecordingThai();
+                }
+                if (this.recognitionEnglish && !this.isRecordingEnglish) {
+                    this.recognitionEnglish.start();
+                }
+            }
+
+            stopRecordingEnglish() {
+                if (this.recognitionEnglish && this.isRecordingEnglish) {
+                    this.recognitionEnglish.stop();
+                }
+                this.isRecordingEnglish = false;
+                this.startEnglishBtn.disabled = !this.geminiApiKey;
+                this.stopEnglishBtn.disabled = true;
+                this.startEnglishBtn.classList.remove('recording');
+            }
+
+            clearAll() {
+                this.thaiText.value = '';
+                this.englishText.value = '';
+                this.englishListenText.value = '';
+                this.thaiTranslatedText.value = '';
+
+                if(this.geminiApiKey) {
+                    this.updateStatus('ล้างข้อมูลเรียบร้อย', 'success');
+                } else {
+                    this.updateStatus('กรุณาใส่ Gemini API Key ก่อนใช้งาน', 'error');
+                }
+                this.updateTranslateButtonStates();
+                this.updateListenButtonStates();
+                
+                if (this.isRecordingThai) this.stopRecordingThai();
+                if (this.isRecordingEnglish) this.stopRecordingEnglish();
+                if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
+            }
+
+            async translateText(sourceText, sourceLang, targetLang) {
+                if (!this.geminiApiKey) {
+                    this.updateStatus('กรุณาใส่ Gemini API Key ก่อนใช้งาน', 'error');
+                    return '';
+                }
+                if (!sourceText.trim()) {
+                    this.updateStatus(`กรุณากรอกข้อความ ${sourceLang} ที่ต้องการแปล`, 'error');
+                    return '';
+                }
+
+                const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=${this.geminiApiKey}`;
+                
+                const prompt = `Translate the following ${sourceLang} text to ${targetLang}. Respond only with the ${targetLang} translation, without any additional comments, prefixes, or explanations, and avoid markdown if possible.
+                
+                ${sourceLang}: "${sourceText}"
+                
+                ${targetLang}:`;
+
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            generationConfig: { 
+                                temperature: 0.2,
+                                maxOutputTokens: 200
+                            }
+                        })
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        if (errorData.error && errorData.error.status === 'RESOURCE_EXHAUSTED') {
+                             throw new Error('โควต้าการใช้งาน API หมด กรุณาลองใหม่ภายหลัง');
+                        }
+                        throw new Error(errorData.error.message || `HTTP error! status: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    
+                    if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0]) {
+                        let translated = data.candidates[0].content.parts[0].text.trim();
+                        if (translated.toLowerCase().startsWith(`${targetLang.toLowerCase()}:`)) {
+                            translated = translated.substring(`${targetLang.toLowerCase()}:`.length).trim();
+                        }
+                        return translated;
+                    } else {
+                        if (data.promptFeedback && data.promptFeedback.blockReason) {
+                            throw new Error(`คำร้องขอถูกบล็อก: ${data.promptFeedback.blockReason}. อาจเป็นเพราะเนื้อหาไม่เหมาะสม.`);
+                        }
+                        throw new Error('ไม่ได้รับการตอบสนองที่คาดหวังจาก Gemini API หรือผลลัพธ์ว่างเปล่า');
+                    }
+                } catch (error) {
+                    console.error('Translation error with Gemini:', error);
+                    let errorMessage = 'ไม่สามารถแปลภาษาได้';
+                    if (error.message.includes('API key not valid')) {
+                        errorMessage = 'API Key ไม่ถูกต้อง กรุณาตรวจสอบและใส่ใหม่';
+                    } else if (error.message.includes('Quota') || error.message.includes('โควต้า')) {
+                        errorMessage = 'โควต้าการใช้งาน API หมด กรุณาลองใหม่ภายหลัง';
+                    } else {
+                        errorMessage = `เกิดข้อผิดพลาด: ${error.message}`;
+                    }
+                    this.updateStatus(errorMessage, 'error');
+                    return `Error: ${errorMessage}`;
+                }
+            }
+
+            async translateThaiToEnglish() {
+                this.updateStatus('กำลังแปลภาษาไทยเป็นอังกฤษ...', 'processing');
+                this.translateThaiToEnglishBtn.disabled = true;
+                this.englishText.value = 'Translating...';
+                this.listenEnglishBtn.disabled = true;
+
+                const result = await this.translateText(this.thaiText.value, 'Thai', 'English');
+                this.englishText.value = result;
+
+                if (result && !result.startsWith('Error:')) {
+                    this.updateStatus('แปลภาษาไทยเป็นอังกฤษเสร็จสิ้น', 'success');
+                    this.speakEnglishText();
+                } else if (result.startsWith('Error:')) {
+                    this.englishText.value = result;
+                } else {
+                    this.updateStatus('ไม่มีข้อความให้แปล หรือเกิดข้อผิดพลาด', 'error');
+                }
+                this.updateTranslateButtonStates();
+                this.updateListenButtonStates();
+            }
+
+            async translateEnglishToThai() {
+                this.updateStatus('กำลังแปลภาษาอังกฤษเป็นไทย...', 'processing');
+                this.translateEnglishToThaiBtn.disabled = true;
+                this.thaiTranslatedText.value = 'Translating...';
+                this.listenThaiBtn.disabled = true;
+
+                const result = await this.translateText(this.englishListenText.value, 'English', 'Thai');
+                this.thaiTranslatedText.value = result;
+
+                if (result && !result.startsWith('Error:')) {
+                    this.updateStatus('แปลภาษาอังกฤษเป็นไทยเสร็จสิ้น', 'success');
+                    this.speakThaiText();
+                } else if (result.startsWith('Error:')) {
+                    this.thaiTranslatedText.value = result;
+                } else {
+                    this.updateStatus('ไม่มีข้อความให้แปล หรือเกิดข้อผิดพลาด', 'error');
+                }
+                this.updateTranslateButtonStates();
+                this.updateListenButtonStates();
+            }
+
+            speakEnglishText() {
+                const text = this.englishText.value.trim();
+                if (!text || text.startsWith('Error:')) {
+                    this.updateStatus('ไม่มีข้อความภาษาอังกฤษให้อ่าน', 'info');
+                    return;
+                }
+
+                if (window.speechSynthesis.speaking) {
+                    window.speechSynthesis.cancel();
+                }
+
+                this.speechSynthesisUtterance = new SpeechSynthesisUtterance(text);
+                this.speechSynthesisUtterance.lang = 'en-US';
+                
+                this.speechSynthesisUtterance.onerror = (event) => {
+                    console.error('Speech synthesis error (English):', event.error);
+                    this.updateStatus(`ไม่สามารถอ่านออกเสียงภาษาอังกฤษได้: ${event.error}`, 'error');
+                };
+                this.speechSynthesisUtterance.onstart = () => {
+                    this.updateStatus('กำลังอ่านออกเสียงภาษาอังกฤษ...', 'processing');
+                    this.listenEnglishBtn.disabled = true;
+                };
+                this.speechSynthesisUtterance.onend = () => {
+                    this.updateStatus('อ่านออกเสียงภาษาอังกฤษเสร็จสิ้น', 'success');
+                    this.listenEnglishBtn.disabled = false;
+                };
+
+                window.speechSynthesis.speak(this.speechSynthesisUtterance);
+            }
+
+            speakThaiText() {
+                const text = this.thaiTranslatedText.value.trim();
+                if (!text || text.startsWith('Error:')) {
+                    this.updateStatus('ไม่มีข้อความภาษาไทยให้อ่าน', 'info');
+                    return;
+                }
+
+                if (window.speechSynthesis.speaking) {
+                    window.speechSynthesis.cancel();
+                }
+
+                this.speechSynthesisUtteranceThai = new SpeechSynthesisUtterance(text);
+                this.speechSynthesisUtteranceThai.lang = 'th-TH';
+                
+                this.speechSynthesisUtteranceThai.onerror = (event) => {
+                    console.error('Speech synthesis error (Thai):', event.error);
+                    this.updateStatus(`ไม่สามารถอ่านออกเสียงภาษาไทยได้: ${event.error}`, 'error');
+                };
+                this.speechSynthesisUtteranceThai.onstart = () => {
+                    this.updateStatus('กำลังอ่านออกเสียงภาษาไทย...', 'processing');
+                    this.listenThaiBtn.disabled = true;
+                };
+                this.speechSynthesisUtteranceThai.onend = () => {
+                    this.updateStatus('อ่านออกเสียงภาษาไทยเสร็จสิ้น', 'success');
+                    this.listenThaiBtn.disabled = false;
+                };
+
+                window.speechSynthesis.speak(this.speechSynthesisUtteranceThai);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            new BiDirectionalVoiceTranslator();
+        });
+    </script>
+</body>
+</html>
